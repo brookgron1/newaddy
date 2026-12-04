@@ -3,7 +3,7 @@ const SITE_LINKS = {
   tel: "tel:+84393690550",
   sms: "sms:+84393690550",
   whatsapp: "https://wa.me/84393690550",
-  facebook: "https://www.facebook.com/profile.php?id=61588050163602",
+  facebook: "https://www.facebook.com/share/1KrM8HRYry/",
   zalo: "https://zalo.me/0393690550",
   kakao: "http://dn.kakao.com",
   maps: "https://www.google.com/maps/search/?api=1&query=Escape%20Room%20Nha%20Trang%2C%20STH32B.15%2C%20%C4%91%C6%B0%E1%BB%9Dng%2035%2C%20khu%20%C4%91%C3%B4%20th%E1%BB%8B%20L%C3%AA%2C%20Nam%20Nha%20Trang%2C%20Kh%C3%A1nh%20H%C3%B2a%2057136%2C%20Nha%20Trang%2C%20Kh%C3%A1nh%20H%C3%B2a%20650000%2C%2065HH%2B4V%20Nam%20Nha%20Trang%2C%20Khanh%20Hoa%2C%20Vietnam"
@@ -555,6 +555,12 @@ function watchEmbed(iframe, wrapperId, loadingKey, fallbackKey, timeoutMs){
 function syncFacebookPageEmbed(){ return; }
 
 function syncMapEmbed(){
+  // In-app browsers can render a blocked frame as a successful load.
+  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent)) {
+    const map = document.getElementById("mapFrameWrap");
+    if (map) map.hidden = true;
+    return;
+  }
   const mapFrame = document.getElementById("mapFrame");
   if (!mapFrame) return;
 
